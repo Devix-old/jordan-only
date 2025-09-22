@@ -1,9 +1,14 @@
+'use client';
+
 import Header from '../../components/Header';
+import CartDrawer from '../../components/CartDrawer';
+import Image from 'next/image';
 
 export default function About() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
+      <CartDrawer />
       
       {/* Hero Section */}
       <section className="pt-24 pb-16 bg-gradient-to-br from-gray-900 to-black">
@@ -31,28 +36,31 @@ export default function About() {
                 <p>
                   JordanOnly was born from a simple belief: every Jordan fan deserves access to authentic, 
                   high-quality products that embody the spirit of greatness. Founded in 2020 by a team of 
-                  passionate sneakerheads and fashion enthusiasts, we've dedicated ourselves to curating 
+                  passionate sneakerheads and fashion enthusiasts, we&apos;ve dedicated ourselves to curating 
                   the finest collection of Jordan products.
                 </p>
                 <p>
                   What started as a small online store has grown into a premier destination for Jordan 
-                  aficionados worldwide. We understand that wearing Jordan isn't just about style—it's 
+                  aficionados worldwide. We understand that wearing Jordan isn&apos;t just about style—it&apos;s 
                   about embodying the excellence, determination, and legacy that Michael Jordan represents.
                 </p>
                 <p>
-                  Today, we're proud to serve thousands of customers who share our passion for quality, 
-                  authenticity, and the Jordan brand's timeless appeal.
+                  Today, we&apos;re proud to serve thousands of customers who share our passion for quality, 
+                  authenticity, and the Jordan brand&apos;s timeless appeal.
                 </p>
               </div>
             </div>
             <div className="animate-fadeInRight">
               <div className="relative">
-                <img
-                  src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=600&h=600&fit=crop"
-                  alt="Jordan Story"
-                  className="w-full h-96 object-cover rounded-2xl shadow-2xl"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-2xl"></div>
+                <div className="relative w-full h-96 rounded-2xl overflow-hidden shadow-2xl">
+                  <Image
+                    src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=600&h=600&fit=crop"
+                    alt="Jordan Story"
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -133,11 +141,12 @@ export default function About() {
               }
             ].map((member, index) => (
               <div key={index} className="text-center animate-fadeInUp" style={{animationDelay: `${index * 0.2}s`}}>
-                <div className="relative mb-6">
-                  <img
+                <div className="relative mb-6 w-48 h-48 mx-auto">
+                  <Image
                     src={member.image}
                     alt={member.name}
-                    className="w-48 h-48 mx-auto rounded-full object-cover shadow-lg"
+                    fill
+                    className="rounded-full object-cover shadow-lg"
                   />
                   <div className="absolute inset-0 rounded-full bg-gradient-to-t from-red-600/20 to-transparent"></div>
                 </div>
@@ -158,11 +167,12 @@ export default function About() {
           </h2>
           <p className="text-xl md:text-2xl leading-relaxed">
             To be the ultimate destination for Jordan enthusiasts, providing authentic products, 
-            exceptional service, and a community that celebrates the legacy of greatness. We're 
-            not just selling products—we're building a movement.
+            exceptional service, and a community that celebrates the legacy of greatness. We&apos;re 
+            not just selling products—we&apos;re building a movement.
           </p>
         </div>
       </section>
     </div>
   );
 }
+

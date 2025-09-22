@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -110,11 +111,12 @@ export default function Hero() {
             <div className="hidden lg:block animate-fadeInRight">
               <div className="relative">
                 <div className="w-96 h-96 mx-auto rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center animate-float">
-                  <div className="w-80 h-80 rounded-full overflow-hidden">
-                    <img
+                  <div className="w-80 h-80 rounded-full overflow-hidden relative">
+                    <Image
                       src={slides[currentSlide].image}
                       alt={slides[currentSlide].title}
-                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                      fill
+                      className="object-cover transition-transform duration-500 hover:scale-110"
                     />
                   </div>
                 </div>

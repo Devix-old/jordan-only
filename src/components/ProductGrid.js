@@ -107,3 +107,4 @@ export default function ProductGrid({ category, products }) {
     </section>
   );
 }
+

@@ -150,3 +150,4 @@ The website is production-ready with:
 - Testing coverage
 
 JordanOnly represents a complete, modern e-commerce solution that can be easily customized and deployed for real-world use.
+

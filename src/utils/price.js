@@ -10,3 +10,4 @@ export const calculateSavings = (originalPrice, salePrice) => {
   const percentage = Math.round((amount / originalPrice) * 100);
   return { amount, percentage };
 };
+

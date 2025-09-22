@@ -11,3 +11,4 @@ export const isSkuInStock = (skus, colorId, sizeId) => {
   const sku = findSku(skus, colorId, sizeId);
   return sku ? sku.stock > 0 : false;
 };
+

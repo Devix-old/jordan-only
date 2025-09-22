@@ -37,7 +37,7 @@ export default function RecommendedProducts({ currentProduct, relatedProducts })
       productId: product.id,
       skuId: `${product.id}-default`,
       name: product.name,
-      image: product.image,
+      image: product.image || product.images?.[0]?.url || product.images?.[0] || '/red-jordan/main-image.png',
       color: 'Default',
       size: 'One Size',
       price: product.price,

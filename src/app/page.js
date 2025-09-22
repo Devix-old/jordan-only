@@ -4,12 +4,14 @@ import Header from '../components/Header';
 import Hero from '../components/Hero';
 import ProductGrid from '../components/ProductGrid';
 import ProductCard from '../components/ProductCard';
+import CartDrawer from '../components/CartDrawer';
 import { products, categories, featuredProducts } from '../data/products';
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
+      <CartDrawer />
       <Hero />
       
       {/* Featured Products Section */}

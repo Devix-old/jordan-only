@@ -16,7 +16,7 @@ export default function ProductCard({ product }) {
       productId: product.id,
       skuId: `${product.id}-default`,
       name: product.name,
-      image: product.images[0],
+      image: product.images?.[0]?.url || product.images?.[0] || '/red-jordan/main-image.png',
       color: 'Default',
       size: 'One Size',
       price: parseFloat(product.price.replace('$', '')),

@@ -82,3 +82,4 @@ describe('Tailwind CSS Integration', () => {
     expect(mainDiv).toHaveClass('text-white', 'p-4', 'rounded-lg', 'shadow-md')
   })
 })
+

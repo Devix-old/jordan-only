@@ -94,8 +94,8 @@ export default function SizeGuideModal({ isOpen, onClose, sizeGuide }) {
               <h3 className="font-semibold text-blue-900 mb-2">Sizing Tips</h3>
               <ul className="text-sm text-blue-800 space-y-1">
                 <li>• Measure your foot length in centimeters for the most accurate fit</li>
-                <li>• If you're between sizes, we recommend sizing up</li>
-                <li>• Consider the type of socks you'll be wearing</li>
+                <li>• If you&apos;re between sizes, we recommend sizing up</li>
+                <li>• Consider the type of socks you&apos;ll be wearing</li>
                 <li>• Jordan shoes typically run true to size</li>
               </ul>
             </div>
@@ -115,3 +115,4 @@ export default function SizeGuideModal({ isOpen, onClose, sizeGuide }) {
     </div>
   );
 }
+

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Head from 'next/head';
+import Link from 'next/link';
 import Header from '../../../components/Header';
 import CartDrawer from '../../../components/CartDrawer';
 import Breadcrumbs from '../../../components/Breadcrumbs';
@@ -57,10 +58,10 @@ export default function ProductPage() {
         <div className="pt-20 flex items-center justify-center min-h-screen">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-gray-900 mb-4">Product Not Found</h1>
-            <p className="text-gray-600 mb-8">The product you're looking for doesn't exist.</p>
-            <a href="/" className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold">
+            <p className="text-gray-600 mb-8">The product you&apos;re looking for doesn&apos;t exist.</p>
+            <Link href="/" className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold">
               Back to Home
-            </a>
+            </Link>
           </div>
         </div>
       </div>

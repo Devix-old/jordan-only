@@ -1,11 +1,13 @@
 'use client';
 
 import Header from '../../components/Header';
+import CartDrawer from '../../components/CartDrawer';
 
 export default function TestPage() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
+      <CartDrawer />
       
       {/* Main Content with different spacing tests */}
       <div className="pt-24">

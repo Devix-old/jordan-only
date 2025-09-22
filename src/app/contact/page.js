@@ -1,9 +1,13 @@
+'use client';
+
 import Header from '../../components/Header';
+import CartDrawer from '../../components/CartDrawer';
 
 export default function Contact() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
+      <CartDrawer />
       
       {/* Hero Section */}
       <section className="pt-24 pb-16 bg-gradient-to-br from-gray-900 to-black">
@@ -13,7 +17,7 @@ export default function Contact() {
               Get in <span className="gradient-text">Touch</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
-              We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+              We&apos;d love to hear from you. Send us a message and we&apos;ll respond as soon as possible.
             </p>
           </div>
         </div>
@@ -131,7 +135,7 @@ export default function Contact() {
                     ),
                     title: "Email",
                     info: "support@jordanonly.com",
-                    description: "We'll respond within 24 hours"
+                    description: "We&apos;ll respond within 24 hours"
                   },
                   {
                     icon: (
@@ -223,3 +227,4 @@ export default function Contact() {
     </div>
   );
 }
+

@@ -27,8 +27,8 @@ export default function ProductDetails({ product, onImageChange }) {
   };
 
   const selectedSku = findSku(product.skus, selectedColor, selectedSize);
-  const isInStock = selectedSku && selectedSku.stock > 0;
-  const canAddToCart = selectedColor && selectedSize && isInStock && quantity > 0;
+  const isInStock = selectedSku ? selectedSku.stock > 0 : true; // Default to in stock if no SKU system
+  const canAddToCart = selectedColor && selectedSize && quantity > 0;
 
   const savings = product.salePrice ? calculateSavings(product.originalPrice, product.salePrice) : null;
   const displayPrice = product.salePrice || product.originalPrice;
@@ -70,7 +70,7 @@ export default function ProductDetails({ product, onImageChange }) {
 
   const handleNotifyMe = () => {
     // Placeholder for notify me functionality
-    alert('We\'ll notify you when this item is back in stock!');
+    alert('We&apos;ll notify you when this item is back in stock!');
   };
 
   return (
@@ -115,11 +115,11 @@ export default function ProductDetails({ product, onImageChange }) {
       </div>
 
       {/* Stock Status */}
-      {selectedSku && (
+      {(selectedColor && selectedSize) && (
         <div className="flex items-center space-x-2">
           <div className={`w-3 h-3 rounded-full ${isInStock ? 'bg-green-500' : 'bg-red-500'}`} />
           <span className={`text-sm font-medium ${isInStock ? 'text-green-600' : 'text-red-600'}`}>
-            {isInStock ? `${selectedSku.stock} in stock` : 'Out of stock'}
+            {isInStock ? (selectedSku ? `${selectedSku.stock} in stock` : 'In stock') : 'Out of stock'}
           </span>
         </div>
       )}
@@ -149,34 +149,27 @@ export default function ProductDetails({ product, onImageChange }) {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4">
-          {isInStock ? (
-            <button
-              ref={addToCartButtonRef}
-              onClick={handleAddToCart}
-              disabled={!canAddToCart || isAddingToCart}
-              className={`flex-1 py-4 px-8 rounded-lg font-semibold text-lg transition-all duration-200 ${
-                canAddToCart && !isAddingToCart
-                  ? 'bg-red-600 hover:bg-red-700 text-white shadow-lg hover:shadow-xl'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              }`}
-            >
-              {isAddingToCart ? (
-                <div className="flex items-center justify-center space-x-2">
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  <span>Adding to Cart...</span>
-                </div>
-              ) : (
-                'Add to Cart'
-              )}
-            </button>
-          ) : (
-            <button
-              onClick={handleNotifyMe}
-              className="flex-1 py-4 px-8 bg-gray-800 hover:bg-gray-900 text-white rounded-lg font-semibold text-lg transition-colors duration-200"
-            >
-              Notify When Available
-            </button>
-          )}
+          <button
+            ref={addToCartButtonRef}
+            onClick={handleAddToCart}
+            disabled={!canAddToCart || isAddingToCart}
+            className={`flex-1 py-4 px-8 rounded-lg font-semibold text-lg transition-all duration-200 ${
+              canAddToCart && !isAddingToCart
+                ? 'bg-red-600 hover:bg-red-700 text-white shadow-lg hover:shadow-xl'
+                : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+            }`}
+          >
+            {isAddingToCart ? (
+              <div className="flex items-center justify-center space-x-2">
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <span>Adding to Cart...</span>
+              </div>
+            ) : !canAddToCart ? (
+              'Select Size to Add to Cart'
+            ) : (
+              'Add to Cart'
+            )}
+          </button>
           
           <button className="py-4 px-6 border-2 border-gray-300 hover:border-gray-400 text-gray-700 rounded-lg font-semibold transition-colors duration-200">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
